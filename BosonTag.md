@@ -63,7 +63,7 @@ The smooth tagging algorithm applies a mass window cut based on the jet pt using
 
 ```
 float meanMassVal(0.0);
-for(int i=0; i < 2; i++) meanMassVal += coefficients[i] * pow(jet.pt(), i);
+for(int i=0; i < 2; i++) meanMassVal += coefficients[i]*pow(jet.pt(), i);
 bool pass = (meanMassVal - massWindow < jet.m())
             &(jet.m() < meanMassVal + massWindow);
 ```
