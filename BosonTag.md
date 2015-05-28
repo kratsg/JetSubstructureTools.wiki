@@ -1,4 +1,4 @@
-# BosonTag
+# Boson Tagging v2.0
 
 For use on xAOD jets!
 
