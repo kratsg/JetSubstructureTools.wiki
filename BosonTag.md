@@ -64,13 +64,15 @@ The smooth tagging algorithm applies a mass window cut based on the jet pt using
 ```
 float meanMassVal(0.0);
 for(int i=0; i < 2; i++) meanMassVal += coefficients[i] * pow(jet.pt(), i);
-bool pass = (meanMassVal - massWindow < jet.m())&(jet.m() < meanMassVal + massWindow);
+bool pass = (meanMassVal - massWindow < jet.m())
+            &(jet.m() < meanMassVal + massWindow);
 ```
 
 and then (if not doing a `mass_only` tag) will apply a cut on `D2` either from below or above depending on what is configured in the recommendations file.
 
 ```
-bool pass = (D2(jet) < d2CutVal && direction=="RIGHT")|(d2CutVal<D2(jet) && direction=="LEFT");
+bool pass = (D2(jet) < d2CutVal && direction=="RIGHT")
+            |(d2CutVal<D2(jet) && direction=="LEFT");
 ```
 
 #### Run-1
