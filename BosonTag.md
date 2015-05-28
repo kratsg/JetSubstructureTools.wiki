@@ -6,14 +6,14 @@ For use on xAOD jets!
 
 This is a little tricky, but not too hard. In your RootCore package directory,
 
-```
+```bash
 git clone https://github.com/kratsg/JetSubstructureTools/
 ln -s JetSubstructureTools/JetSubStructureUtils JetSubStructureUtils
 ```
 
 and then the standard
 
-```
+```bash
 rc find_packages
 rc compile
 ```
@@ -28,12 +28,12 @@ PACKAGE_DEP      =   ... JetSubStructureUtils ...
 ```
 
 Header include:
-```
+```c++
 #include "JetSubStructureUtils/BosonTag.h"
 ```
 
 Inside `execute()` call:
-```
+```c++
 // load up the w-tagger
 static JetSubStructureUtils::BosonTag WTagger("medium", "smooth", "$ROOTCOREBIN/data/JetSubStructureUtils/config_13TeV_20150528_Wtagging.dat", false, true, true);
 static JetSubStructureUtils::BosonTag ZTagger("medium", "smooth", "$ROOTCOREBIN/data/JetSubStructureUtils/config_13TeV_20150528_Ztagging.dat", false, true, true);
@@ -61,7 +61,7 @@ verbose | significant verbosity to understand what the hell the tagger is doing 
 
 The smooth tagging algorithm applies a mass window cut based on the jet pt using a first-order formula to calculate the mean mass value, and then create a window around this mean mass value for selecting jets.
 
-```
+```c++
 float meanMassVal(0.0);
 for(int i=0; i < 2; i++) meanMassVal += coefficients[i]*pow(jet.pt(), i);
 bool pass = (meanMassVal - massWindow < jet.m())
@@ -70,7 +70,7 @@ bool pass = (meanMassVal - massWindow < jet.m())
 
 and then (if not doing a `mass_only` tag) will apply a cut on `D2` either from below or above depending on what is configured in the recommendations file.
 
-```
+```c++
 bool pass = (D2(jet) < d2CutVal && direction=="RIGHT")
             |(d2CutVal<D2(jet) && direction=="LEFT");
 ```
@@ -81,13 +81,13 @@ bool pass = (D2(jet) < d2CutVal && direction=="RIGHT")
 
 A mass window is applied between 69 GeV and 107 GeV.
 
-```
+```c++
 bool pass = (69. < jet.m()/1.e3 && jet.m()/1.e3 < 107.);
 ```
 
 If we are not doing a `mass_only` tag, it will then apply a cut on the subjets moment balance (sqrt{y}_S)
 
-```
+```c++
 bool pass = (sqrt(YFilt(jet)) > 0.45);
 ```
 
