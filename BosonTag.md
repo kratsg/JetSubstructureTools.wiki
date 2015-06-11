@@ -65,6 +65,11 @@ binary | value | meaning
 `10` | 2 | pass mass cut
 `11` | 3 | pass both cuts
 
+The code to return the value is given by
+```c++
+return (passMass << 1)|(passSub << 0);
+```
+
 ### Tagger Algorithm
 
 #### Smooth
