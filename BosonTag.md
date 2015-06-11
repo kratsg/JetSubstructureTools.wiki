@@ -51,7 +51,6 @@ variable | description | values
 working point | see a recommendations file for the working points available | veryloose, loose, **medium**, tight
 tagger algorithm | which tagger algorithm to run | **smooth**, run1
 recommendations file | path to the recommendations file | ...
-mass only | only apply a mass window cut for whichever tagger algorithm you choose | true, **false**
 debug | enable debug output in case there are errors when trying to track down why you have more false tags | true, **false**
 verbose | significant verbosity to understand what the hell the tagger is doing | true, **false**
 
@@ -68,7 +67,7 @@ bool pass = (meanMassVal - massWindow < jet.m())
             &(jet.m() < meanMassVal + massWindow);
 ```
 
-and then (if not doing a `mass_only` tag) will apply a cut on `D2` either from below or above depending on what is configured in the recommendations file.
+and then will apply a cut on `D2` either from below or above depending on what is configured in the recommendations file.
 
 ```c++
 bool pass = (D2(jet) < d2CutVal && direction=="RIGHT")
@@ -85,7 +84,7 @@ A mass window is applied between 69 GeV and 107 GeV.
 bool pass = (69. < jet.m()/1.e3 && jet.m()/1.e3 < 107.);
 ```
 
-If we are not doing a `mass_only` tag, it will then apply a cut on the subjets moment balance (sqrt{y}_S)
+It will then apply a cut on the subjets moment balance (sqrt{y}_S)
 
 ```c++
 bool pass = (sqrt(YFilt(jet)) > 0.45);
