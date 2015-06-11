@@ -35,8 +35,8 @@ Header include:
 Inside `execute()` call:
 ```c++
 // load up the w-tagger
-static JetSubStructureUtils::BosonTag WTagger("medium", "smooth", "$ROOTCOREBIN/data/JetSubStructureUtils/config_13TeV_20150528_Wtagging.dat", false, true, true);
-static JetSubStructureUtils::BosonTag ZTagger("medium", "smooth", "$ROOTCOREBIN/data/JetSubStructureUtils/config_13TeV_20150528_Ztagging.dat", false, true, true);
+static JetSubStructureUtils::BosonTag WTagger("medium", "smooth", "$ROOTCOREBIN/data/JetSubStructureUtils/config_13TeV_20150528_Wtagging.dat", true, true);
+static JetSubStructureUtils::BosonTag ZTagger("medium", "smooth", "$ROOTCOREBIN/data/JetSubStructureUtils/config_13TeV_20150528_Ztagging.dat", true, true);
 
 isWTagged = WTagger.result(*jet);
 isZTagged = ZTagger.result(*jet);
@@ -53,6 +53,17 @@ tagger algorithm | which tagger algorithm to run | **smooth**, run1
 recommendations file | path to the recommendations file | ...
 debug | enable debug output in case there are errors when trying to track down why you have more false tags | true, **false**
 verbose | significant verbosity to understand what the hell the tagger is doing | true, **false**
+
+### Tool Return Values
+
+The tagging tool returns four different values
+
+binary | value | meaning
+-------|-------|--------
+`00` | 0 | passed no cut
+`01` | 1 | pass substructure cut
+`10` | 2 | pass mass cut
+`11` | 3 | pass both cuts
 
 ### Tagger Algorithm
 
