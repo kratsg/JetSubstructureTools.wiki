@@ -42,6 +42,17 @@ isWTagged = WTagger.result(*jet);
 isZTagged = ZTagger.result(*jet);
 ```
 
+### Overriding the jet used
+
+If your jet doesn't have any of the appropriate decorations for whatever reason, you can override the automatic lookup and retrieval by using the overloaded `result()` function:
+
+```c++
+isWTagged = WTagger.result(*jet, "AK10LCTRIMF5R20");
+isZTagged = ZTagger.result(*jet, "AK10LCTRIMF5R20");
+```
+
+The string for the second argument must match one of the columns in the provided configuration file.
+
 ## Initializing the Tool
 
 The constructor takes 6 different arguments. The defaults are bolded where appropriate.
